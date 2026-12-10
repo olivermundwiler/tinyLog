@@ -1,6 +1,7 @@
 #include "tinyLog/Log.h"
-#include "tinyLog/asserts.h"
+#include "tinyLog/Asserts.h"
 
+#include <cstring>
 #include <fstream>
 #include <stdarg.h>
 #include "ccprintf.h"
@@ -46,7 +47,7 @@ void log_output(log_level level, const char* message, ...) {
     va_end(arg_ptr);
 
     char out_message2[msg_length];
-    sprintf_s(out_message2, msg_length, "%s%s\n", level_strings[level], out_message);
+    snprintf(out_message2, msg_length, "%s%s\n", level_strings[level], out_message);
 
     print_to_file(filepath, out_message2);
 
